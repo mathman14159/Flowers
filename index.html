@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A hand-tied bouquet of ASCII sunflowers that grows and blooms on your screen." />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Sunflower Bouquet</title>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <main class="gift">
+      <header class="masthead">
+        <h1>Sunflower Bouquet</h1>
+      </header>
+      <figure class="stage" aria-label="A hand-tied bouquet of sunflowers drawn in ASCII characters">
+        <canvas id="bouquet" aria-hidden="true">A bouquet of golden sunflowers.</canvas>
+      </figure>
+      <div class="dedication">
+        <p class="recipient" hidden></p>
+        <p class="message">
+          <span class="message-measure" aria-hidden="true">A little sunshine for you.</span>
+          <span class="message-typing" aria-hidden="true"></span>
+          <span class="message-accessible sr-only">A little sunshine for you.</span>
+        </p>
+        <p class="sender" hidden></p>
+      </div>
+      <p class="sr-only" id="instructions"></p>
+      <noscript><p class="noscript">Enable JavaScript to see the sunflowers bloom.</p></noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
