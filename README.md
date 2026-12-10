@@ -58,7 +58,7 @@ Playwright runs the timeline, keyboard and touch interactions, reduced motion, v
 
 ## Publish on GitHub Pages
 
-The [deployment workflow](.github/workflows/deploy.yml) runs on `main` pushes and supports manual dispatch. The build job installs locked dependencies, type-checks, runs Playwright, and uploads `dist/`. The deploy job publishes the artifact and shows the live URL in the `github-pages` environment.
+The [deployment workflow](.github/workflows/deploy.yml) runs on `main` pushes and supports manual dispatch. The build job installs locked dependencies, type-checks, runs the full Chromium suite, and uploads `dist/`. The deploy job publishes the artifact and shows the live URL in the `github-pages` environment.
 
 For the first deployment, push this project to a public repository you own, then select **Settings → Pages → Build and deployment → Source → GitHub Actions**. Run the workflow from the **Actions** tab or use the CLI below. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

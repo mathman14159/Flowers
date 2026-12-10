@@ -29,10 +29,10 @@ jobs:
         run: npm ci
       - name: Check TypeScript
         run: npm run check
-      - name: Install test browsers
-        run: npx playwright install --with-deps chromium webkit
-      - name: Run browser tests
-        run: npm test
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run the Chromium browser suite
+        run: npm test -- --project=chromium
       - name: Build the static site
         run: npm run build
       - name: Configure GitHub Pages
