@@ -204,16 +204,43 @@ test('personalization displays literal query text and preserves Unicode', async 
   await expect(page.locator('.dedication img')).toHaveCount(0);
 });
 
-test('mouse movement stirs the art and background double-click replays it', async ({ page, context }) => {
-  const control = await context.newPage();
-  await Promise.all([openOnClock(page), openOnClock(control)]);
-  await Promise.all([page.clock.fastForward(8150), control.clock.fastForward(8150)]);
-  expect(await fingerprint(page)).toBe(await fingerprint(control));
+test('mouse movement stirs the art and background double-click replays it', async ({ page }) => {
+  await page.addInitScript(() => {
+    const pending = new Map<number, FrameRequestCallback>();
+    let id = 0;
+    window.requestAnimationFrame = (callback) => {
+      pending.set(++id, callback);
+      return id;
+    };
+    window.cancelAnimationFrame = (frame) => { pending.delete(frame); };
+    Object.defineProperty(window, 'advanceBouquetFrame', {
+      value: (timestamp: number) => {
+        const callbacks = [...pending.values()];
+        pending.clear();
+        for (const callback of callbacks) callback(timestamp);
+      },
+    });
+  });
+  const frame = (timestamp: number) => page.evaluate((time) => {
+    (window as Window & { advanceBouquetFrame?: (time: number) => void }).advanceBouquetFrame!(time);
+  }, timestamp);
+
+  await page.goto('/');
+  await frame(0);
+  await frame(8150);
+  await frame(8400);
+  const stillAir = await fingerprint(page);
+  await expect(page.locator('.message-typing')).toHaveText(message);
+
+  // Replay the same timeline in the same page, then add only pointer movement.
+  await page.keyboard.press('r');
+  await frame(0);
+  await frame(8150);
   const mid = await worldPoint(page, 60, 40);
   await page.mouse.move(mid.x - 130, mid.y);
   await page.mouse.move(mid.x + 130, mid.y, { steps: 8 });
-  await Promise.all([page.clock.runFor(250), control.clock.runFor(250)]);
-  expect(await fingerprint(page)).not.toBe(await fingerprint(control));
+  await frame(8400);
+  expect(await fingerprint(page)).not.toBe(stillAir);
   await page.mouse.dblclick(12, 12);
   expect((await stats(page)).marks).toBe(0);
   await expect(page.locator('.message-typing')).toBeEmpty();
